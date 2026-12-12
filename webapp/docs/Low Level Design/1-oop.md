@@ -7,7 +7,7 @@
 3. **Benefit**
    1. Protects internal state and maintains control over how it's accessed or modified.
 
-```sh
+```ts
 class BankAccount {
   private balance: number;
 
@@ -40,7 +40,7 @@ class BankAccount {
       1. Multiple classes inherit from the same parent class.
       2. class a extends b
       3. class c extends b
-   4. **Multiple (Not supportef in TS, JAVA)**
+   4. **Multiple (Not supported in TS, JAVA)**
       1. One class inherits from more than one class — TypeScript/JavaScript do not support this directly due to ambiguity (diamond problem).
       2. class a extends b,c
       3. diamond problem is if both class b and c have same function then will not know on extend which one to preserve.
@@ -52,32 +52,31 @@ class BankAccount {
 2.  Makes code extensible and flexible for future changes.
 3.  **Types**
 
-    1. **Compile Time(Function overloading)**
+    1. **Compile Time (Function overloading)**
 
        1. Same method name with different parameters in the same class.
 
-       ```sh
-           class MathUtils {
-                   int add(int a, int b) {
-                       return a + b;
-                   }
-
-                   double add(double a, double b) {
-                       return a + b;
-                   }
-
-                   String add(String a, String b) {
-                       return a + b;
-                   }
+       ```java
+       class MathUtils {
+           int add(int a, int b) {
+               return a + b;
            }
+
+           double add(double a, double b) {
+               return a + b;
+           }
+
+           String add(String a, String b) {
+               return a + b;
+           }
+       }
        ```
 
-    2. **Run Time(Method overloading)**
+    2. **Run Time (Method overriding)**
 
        1. Subclasses override parent class methods.
 
-       ```sh
-
+       ```java
        class Animal {
            void sound() {
                System.out.println("Animal makes sound");
@@ -97,7 +96,6 @@ class BankAccount {
                a.sound(); // Output: Dog barks (child method is called)
            }
        }
-
        ```
 
 ## Abstraction
@@ -105,7 +103,7 @@ class BankAccount {
 1. Defines what an object does, not how it does it.
 2. Hides implementation details and exposes only the interface.
 
-```sh
+```ts
 abstract class Shape {
   abstract getArea(): number;
 }
@@ -119,5 +117,4 @@ class Circle extends Shape {
     return Math.PI * this.radius * this.radius;
   }
 }
-
 ```

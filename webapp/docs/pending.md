@@ -1,146 +1,111 @@
-- Web app firewall
-- Learn more about OSI model and what works in which layer
-- Back of envelope estimation in SD
-- CoDel Strategy in more detail
-- WAL
-- tranformers
-- FFN
-- Attention
+---
+title: Topic Backlog
+sidebar_position: 9
+---
 
-Advanced:
+# Topic Backlog & Study Checklist
 
-- Split a monolith safely
-- Active-active conflict resolution
-- Change Data Capture vs dual writes
-- Search index freshness vs ranking quality
+Upcoming system design, distributed systems, and AI engineering topics queued for deeper notes.
+
+---
+
+## Systems & Infrastructure
+
+- Web Application Firewall (WAF)
+- OSI model layers and protocol responsibilities
+- Back-of-the-envelope estimation drills
+- CoDel active queue management strategy
+- Write-Ahead Logging (WAL) internals
+- Transformers, Feed-Forward Networks (FFN), and Attention mechanisms
+
+## Advanced Distributed Systems
+
+- Splitting a monolith safely (strangler fig & data boundaries)
+- Active-active multi-region conflict resolution
+- Change Data Capture (CDC) vs. dual writes
+- Search index freshness vs. ranking quality tradeoffs
 - Rebalancing shards under skewed traffic
-- Noisy neighbor problem in multi-tenant systems
-- Watermarks / late-arriving events in stream processing
-- Exactly-once processing vs practical deduplication
+- Noisy neighbor isolation in multi-tenant systems
+- Watermarks and late-arriving events in stream processing
+- Exactly-once semantics vs. practical idempotent deduplication
 
-AI fund
+---
 
-Here are the fundamentals I would start with:
+## AI Engineering Syllabus
 
-➤ LLM Basics
-↬ Tokens
-↬ Context Window
-↬ Prompt Design
-↬ System Prompts
-↬ Temperature
-↬ Top-p Sampling
-↬ Structured Outputs
-↬ JSON Mode
-↬ Function Calling
-↬ Tool Calling
-↬ Agents
-↬ Memory
-↬ Guardrails
-↬ Hallucinations
-↬ Model Latency
-↬ Model Routing
-↬ Small vs Large Models
-↬ Fine-tuning vs Prompting
-↬ Open-source vs Closed Models
+### LLM Basics
 
-➤ RAG & Retrieval
-↬ Embeddings
-↬ Vector Search
-↬ Vector Databases
-↬ Chunking
-↬ Chunk Overlap
-↬ Metadata Filtering
-↬ Hybrid Search
-↬ Keyword Search
-↬ Semantic Search
-↬ Reranking
-↬ Retrieval Recall
-↬ Retrieval Precision
-↬ Query Rewriting
-↬ Document Freshness
-↬ Permission-aware Retrieval
-↬ Citation Grounding
-↬ Evidence Selection
-↬ Context Packing
-↬ Missing Information Detection
+- Tokens and tokenization boundaries
+- Context windows and attention scaling
+- Prompt design and system prompts
+- Temperature and top-p sampling
+- Structured outputs and JSON mode
+- Function calling and tool calling
+- Agents and agent memory
+- Guardrails and hallucination mitigation
+- Model latency and routing
+- Small vs. large model tradeoffs
+- Fine-tuning vs. prompting
+- Open-weight vs. closed models
 
-➤ AI System Architecture
-↬ API Gateway
-↬ Request Routing
-↬ Model Gateway
-↬ Prompt Service
-↬ Inference Service
-↬ Retrieval Service
-↬ Ranking Service
-↬ Feature Store
-↬ Offline Pipelines
-↬ Online Serving
-↬ Async Processing
-↬ Queueing
-↬ Streaming Responses
-↬ Rate Limiting
-↬ Fan-out/Fan-in
-↬ Batch Inference
-↬ Real-time Inference
-↬ Human-in-the-loop Systems
-↬ Fallback Workflows
+### RAG & Retrieval
 
-➤ Cost & Performance
-↬ Token Budgeting
-↬ Prompt Compression
-↬ Prompt Caching
-↬ Semantic Caching
-↬ Response Caching
-↬ Batch Requests
-↬ Model Quantization
-↬ Distillation
-↬ Latency Budgets
-↬ Cold Starts
-↬ GPU Utilization
-↬ Throughput
-↬ Cost per Query
-↬ Cost per User
-↬ Model Selection
-↬ Inference Scaling
-↬ Backpressure
-↬ Load Shedding
+- Embeddings and vector search
+- Vector databases and indexing
+- Chunking strategies and chunk overlap
+- Metadata filtering
+- Hybrid search (keyword + semantic)
+- Reranking pipelines
+- Retrieval recall vs. retrieval precision
+- Query rewriting
+- Document freshness and incremental updates
+- Permission-aware retrieval
+- Citation grounding and evidence selection
+- Context packing and missing-information detection
 
-➤ Evaluation & Quality
-↬ Offline Evals
-↬ Online Evals
-↬ Golden Dataset
-↬ Human Review
-↬ LLM-as-Judge
-↬ A/B Testing
-↬ Regression Testing
-↬ Answer Relevance
-↬ Factual Accuracy
-↬ Faithfulness
-↬ Groundedness
-↬ Toxicity Checks
-↬ Safety Checks
-↬ Drift Detection
-↬ Feedback Loops
-↬ Confidence Scoring
-↬ Escalation Criteria
-↬ Quality Monitoring
+### AI System Architecture
 
-➤ Reliability & Security
-↬ Timeouts
-↬ Retries
-↬ Circuit Breakers
-↬ Failover
-↬ Model Fallbacks
-↬ Graceful Degradation
-↬ Observability
-↬ Tracing
-↬ Prompt Logs
-↬ Token Metrics
-↬ Error Budgets
-↬ PII Redaction
-↬ Data Privacy
-↬ Access Control
-↬ Prompt Injection
-↬ Jailbreak Defense
-↬ Audit Logs
-↬ Compliance
+- API gateway and request routing
+- Model gateway and prompt service
+- Inference, retrieval, and ranking services
+- Feature stores
+- Offline pipelines vs. online serving
+- Async processing and queueing
+- Streaming responses (SSE)
+- Rate limiting and fan-out / fan-in
+- Batch vs. real-time inference
+- Human-in-the-loop systems and fallback workflows
+
+### Cost & Performance
+
+- Token budgeting
+- Prompt compression and prompt caching
+- Semantic caching and response caching
+- Request batching
+- Model quantization and distillation
+- Latency budgets and cold starts
+- GPU utilization and throughput
+- Cost per query and cost per user
+- Model selection and inference scaling
+- Backpressure and load shedding
+
+### Evaluation & Quality
+
+- Offline vs. online evaluations
+- Golden datasets and human review
+- LLM-as-a-Judge
+- A/B testing and regression testing
+- Answer relevance, factual accuracy, faithfulness, and groundedness
+- Toxicity and safety checks
+- Drift detection and feedback loops
+- Confidence scoring, escalation criteria, and quality monitoring
+
+### Reliability & Security
+
+- Timeouts, retries, and circuit breakers
+- Failover, model fallbacks, and graceful degradation
+- Observability, tracing, prompt logs, and token metrics
+- Error budgets
+- PII redaction and data privacy
+- Access control, prompt injection, and jailbreak defense
+- Audit logs and compliance

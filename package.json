@@ -1,0 +1,17 @@
+{
+  "name": "system-design-learning",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "webapp"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=webapp",
+    "build": "npm run build --workspace=webapp",
+    "start": "npm run serve --workspace=webapp",
+    "lint": "npm run typecheck --workspace=webapp"
+  },
+  "overrides": {
+    "webpack": "5.99.9"
+  }
+}

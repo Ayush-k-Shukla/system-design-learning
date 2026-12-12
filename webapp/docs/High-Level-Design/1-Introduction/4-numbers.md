@@ -76,7 +76,3 @@ Average QPS = Total Requests per Day / 100,000
 - **Commodity Server Storage:** Modern NVMe drives handle up to **1-3 GB/s sequential reads/writes** and **500k+ IOPS**. HDDs handle around **100-200 MB/s sequential** and only **100-200 IOPS**.
 - **Network Bandwidth:** Standard cloud server instances have network interfaces ranging from **10 Gbps to 100 Gbps**. Ensure your data transfer calculations do not saturate the network interface cards (NIC).
 - **TCP/IP Socket Limits:** A single IP can theoretically have up to **65,535 ports**. An application server handling incoming traffic is constrained by file descriptors (`ulimit`), memory per connection (roughly 4KB–64KB overhead per TCP connection), and available ports if acting as a reverse proxy or outbound client.
-
-```
-
-```

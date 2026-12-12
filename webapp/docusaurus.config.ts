@@ -1,18 +1,25 @@
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Config } from '@docusaurus/types';
 import { themes as prismThemes } from 'prism-react-renderer';
+import globalSearchIndexPlugin from './plugins/global-search-index';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
   title: 'System Design Learning',
-  tagline: '',
+  tagline: 'Structured architecture notes, case studies, and low-level design patterns.',
   favicon: 'img/favicon.ico',
 
-  // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
-    v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    v4: true,
   },
+
+  stylesheets: [
+    {
+      href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+      type: 'text/css',
+    },
+  ],
 
   presets: [
     [
@@ -20,8 +27,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
+          breadcrumbs: true,
         },
         theme: {
           customCss: './src/css/custom.css',
@@ -42,37 +48,40 @@ const config: Config = {
     ],
   ],
 
-  plugins: [require.resolve('docusaurus-lunr-search')],
+  plugins: [globalSearchIndexPlugin],
 
-  // Set the production url of your site here
   url: 'https://sd-learning.netlify.app',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'Ayush-k-Shukla', // Usually your GitHub org/user name.
-  projectName: 'system-design-learning', // Usually your repo name.
+  organizationName: 'Ayush-k-Shukla',
+  projectName: 'system-design-learning',
 
-  onBrokenLinks: 'log',
+  onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
 
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
   },
 
   themeConfig: {
-    // Replace with your project's social card
     image: 'img/docusaurus-social-card.jpg',
+    colorMode: {
+      defaultMode: 'light',
+      disableSwitch: false,
+      respectPrefersColorScheme: true,
+    },
+    docs: {
+      sidebar: {
+        hideable: true,
+        autoCollapseCategories: true,
+      },
+    },
     navbar: {
-      title: `Ayush's System Design Learning`,
+      title: 'System Design Learning',
+      hideOnScroll: false,
       logo: {
-        alt: 'My Site Logo',
+        alt: 'System Design Learning Logo',
         src: 'img/logo.png',
       },
       items: [
@@ -82,6 +91,11 @@ const config: Config = {
           position: 'left',
           label: 'Notes',
         },
+        {
+          to: '/docs/Questions/steps-to-answer-sd',
+          label: 'Case Studies',
+          position: 'left',
+        },
         { to: '/readings', label: 'Readings', position: 'left' },
         {
           href: 'https://github.com/Ayush-k-Shukla/system-design-learning',
@@ -90,9 +104,59 @@ const config: Config = {
         },
       ],
     },
+    footer: {
+      style: 'light',
+      links: [
+        {
+          title: 'Study Notes',
+          items: [
+            { label: 'Study Roadmap', to: '/docs/A-intro' },
+            {
+              label: 'High-Level Design',
+              to: '/docs/High-Level-Design/Introduction/high-level-tradeoffs',
+            },
+            {
+              label: 'Low-Level Design',
+              to: '/docs/Low Level Design/oop',
+            },
+          ],
+        },
+        {
+          title: 'Practice & Tech',
+          items: [
+            {
+              label: 'System Design Questions',
+              to: '/docs/Questions/steps-to-answer-sd',
+            },
+            {
+              label: 'Core Technologies',
+              to: '/docs/Technologies/kafka',
+            },
+            {
+              label: 'AI & Vector Systems',
+              to: '/docs/AI-Inspired/vector-db-index',
+            },
+          ],
+        },
+        {
+          title: 'More',
+          items: [
+            { label: 'Engineering Readings', to: '/readings' },
+            { label: 'LLD Code Implementations', to: '/docs/lld-questions' },
+            { label: 'Document Style Explorer', to: '/style-preview' },
+            {
+              label: 'GitHub Repository',
+              href: 'https://github.com/Ayush-k-Shukla/system-design-learning',
+            },
+          ],
+        },
+      ],
+      copyright: `System Design Learning · Curated engineering notes by Ayush Kumar Shukla`,
+    },
     prism: {
       theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      darkTheme: prismThemes.oneDark,
+      additionalLanguages: ['java', 'bash', 'json', 'sql'],
     },
   } satisfies Preset.ThemeConfig,
 };
